@@ -1,0 +1,504 @@
+/* ============================================================
+   Optimize Simulações · base visual
+   Identidade do Grupo Optimize (grupooptimize.com.br): marinho quase preto,
+   azul elétrico do símbolo e Montserrat. A assinatura da Exyo (exyo.com.br),
+   que desenvolveu o app, usa o ciano e a Sora da Exyo, só no selo dela.
+   Este arquivo tem os tokens, o esqueleto do app e os componentes comuns.
+   As telas do treino ficam em vendas.css, só sobre estes tokens.
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  /* Marca Optimize */
+  --deep:        #00051f;   /* marinho: fundos de capítulo, títulos */
+  --brand:       #0000ff;   /* azul elétrico do símbolo: botões, barras */
+  --brand-hover: #0000c8;
+  --accent:      #5872ff;   /* azul claro: detalhes e sobrelinhas no marinho */
+  --accent-ink:  #0000e0;   /* azul legível em texto sobre branco */
+  --accent-soft: #dfe4ff;
+  --on-brand:    #ffffff;   /* texto sobre --brand */
+
+  /* Assinatura Exyo */
+  --exyo-cyan:   #70ced3;
+  --exyo-bg:     #0a0a0b;
+  --exyo-font:   "Sora", "Outfit", system-ui, sans-serif;
+
+  /* Neutros (claro) */
+  --bg:          #f4f6fb;
+  --surface:     #ffffff;
+  --surface-2:   #f7f8fc;
+  --mint:        #eef1ff;
+  --mint-2:      #dce2ff;
+  --line:        #e2e5ef;
+  --line-strong: #c3c8da;
+  --ink:         #00051f;
+  --ink-soft:    #4e4b66;
+  --ink-faint:   #8b8aa3;
+
+  /* Sinais */
+  --success:     #0f7a4f;
+  --warn:        #a86414;
+  --warn-tint:   rgba(196, 128, 32, 0.12);
+  --danger:      #c0362c;
+  --danger-tint: rgba(192, 54, 44, 0.08);
+  --danger-line: rgba(192, 54, 44, 0.32);
+
+  /* Fundo fixo dos blocos "capítulo" (sidebar, login, cabeçalho do início) */
+  --chapter:     #00051f;
+  --chapter-2:   #000a3d;
+  --chapter-ink: #e8ebff;
+  --chapter-soft:#a3abd9;
+
+  /* Tipografia */
+  --font: "Montserrat", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Forma */
+  --radius-sm: 6px;
+  --radius:    10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(0, 5, 31, 0.05);
+  --shadow:    0 1px 3px rgba(0, 5, 31, 0.06), 0 6px 18px rgba(0, 5, 31, 0.05);
+  --shadow-lg: 0 18px 50px rgba(0, 5, 31, 0.2);
+  --ring:      0 0 0 3px rgba(51, 85, 255, 0.28);
+  /* Brilho azul dos blocos capítulo, como no site da Optimize. */
+  --glow:      radial-gradient(circle at 88% 12%, rgba(0, 0, 255, 0.42), rgba(0, 0, 255, 0) 52%),
+               radial-gradient(circle at 0% 100%, rgba(0, 0, 104, 0.55), rgba(0, 0, 104, 0) 55%);
+
+  --sidebar-w: 268px;
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --brand:       #4d66ff;
+  --brand-hover: #6b82ff;
+  --accent-ink:  #8fa2ff;
+  --on-brand:    #ffffff;
+
+  --bg:          #00030f;
+  --surface:     #070c24;
+  --surface-2:   #0a1030;
+  --mint:        #101a45;
+  --mint-2:      #16225a;
+  --line:        #18204a;
+  --line-strong: #2a3570;
+  --ink:         #e8ebff;
+  --ink-soft:    #a6acd0;
+  --ink-faint:   #737aa3;
+
+  --success:     #4fd69a;
+  --warn:        #e2a54e;
+  --warn-tint:   rgba(226, 165, 78, 0.14);
+  --danger:      #f07d76;
+  --danger-tint: rgba(240, 125, 118, 0.10);
+  --danger-line: rgba(240, 125, 118, 0.35);
+
+  --chapter:     #00020c;
+  --chapter-2:   #030826;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow:    0 1px 3px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 18px 50px rgba(0, 0, 0, 0.55);
+
+  color-scheme: dark;
+}
+
+/* ── Base ─────────────────────────────────────────────── */
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4, h5, h6 { font-family: var(--font); color: var(--ink); line-height: 1.25; letter-spacing: -0.01em; }
+h1 { font-weight: 800; }
+h2 { font-weight: 800; font-size: 28px; margin: 0 0 8px; }
+h3 { font-weight: 700; font-size: 18px; margin: 0 0 12px; }
+p { margin: 0 0 12px; }
+a { color: var(--accent-ink); text-decoration: none; font-weight: 600; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+b, strong { font-weight: 700; }
+small { font-size: 0.86em; }
+code {
+  font-family: var(--mono); font-size: 0.86em;
+  background: var(--mint); color: var(--ink); padding: 1px 6px; border-radius: 4px;
+}
+::selection { background: var(--accent-soft); color: var(--deep); }
+h1, h2 { letter-spacing: -0.02em; }
+:focus-visible { outline: none; box-shadow: var(--ring); }
+
+/* Texto do modelo: formatação inline aplicada (ver RichText.jsx). */
+.rt-b { font-weight: 700; }
+.rt-i { font-style: italic; }
+.rt-s { text-decoration: line-through; }
+.rt-code { font-family: var(--mono); font-size: 0.88em; background: var(--mint); padding: 0 4px; border-radius: 3px; }
+
+/* ── Formulários ──────────────────────────────────────── */
+label {
+  display: block; font-size: 13px; font-weight: 700; color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+input, select, textarea {
+  width: 100%; font: inherit; font-size: 15px; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+  padding: 10px 12px; transition: border-color 0.15s, box-shadow 0.15s;
+}
+input::placeholder, textarea::placeholder { color: var(--ink-faint); }
+input:hover, select:hover, textarea:hover { border-color: var(--accent-ink); }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: var(--ring); }
+input:disabled, select:disabled, textarea:disabled { opacity: 0.6; cursor: not-allowed; }
+input[type="checkbox"], input[type="radio"] { width: auto; accent-color: var(--brand); padding: 0; box-shadow: none; }
+select {
+  appearance: none; -webkit-appearance: none; padding-right: 34px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230000e0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center;
+}
+.form-group { margin-bottom: 14px; }
+
+/* ── Botões ───────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font: inherit; font-size: 14.5px; font-weight: 700; line-height: 1.2;
+  padding: 10px 20px; border-radius: 999px; border: 1.5px solid transparent;
+  cursor: pointer; text-decoration: none; white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, transform 0.05s;
+}
+.btn:hover { text-decoration: none; }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary { background: var(--brand); color: var(--on-brand); }
+.btn-primary:hover:not(:disabled) { background: var(--brand-hover); }
+.btn-secondary { background: var(--deep); color: #fff; }
+.btn-secondary:hover:not(:disabled) { background: var(--chapter-2); }
+[data-theme="dark"] .btn-secondary { background: var(--mint-2); color: var(--ink); }
+.btn-outline { background: transparent; color: var(--brand); border-color: var(--brand); }
+.btn-outline:hover:not(:disabled) { background: var(--mint); }
+[data-theme="dark"] .btn-outline { color: var(--accent-ink); border-color: var(--line-strong); }
+[data-theme="dark"] .btn-outline:hover:not(:disabled) { border-color: var(--accent); background: var(--mint); }
+.btn-ghost { background: transparent; color: inherit; border-color: transparent; }
+.btn-ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.08); }
+.btn-sm { font-size: 13px; padding: 7px 14px; }
+.btn-lg { font-size: 16px; padding: 14px 28px; }
+.btn-link {
+  background: none; border: none; padding: 0; font: inherit; font-weight: 700;
+  color: var(--accent-ink); cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+}
+.btn.btn-link { padding: 0; border: none; border-radius: 0; }
+.btn-link:disabled { opacity: 0.5; cursor: default; }
+
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-strong);
+  background: var(--surface); color: var(--ink-soft); cursor: pointer; transition: background 0.15s, color 0.15s;
+}
+.icon-btn:hover:not(:disabled) { color: var(--brand); border-color: var(--brand); }
+.icon-btn.primary { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.icon-btn.primary:hover:not(:disabled) { background: var(--brand-hover); color: var(--on-brand); }
+.icon-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ── Cartões, avisos, etiquetas ───────────────────────── */
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
+  padding: 22px 24px; margin-bottom: 18px; box-shadow: var(--shadow-sm);
+}
+.card > h3:first-child { margin-top: 0; }
+
+.alert {
+  position: relative; display: block; padding: 12px 16px; margin-bottom: 16px;
+  border-radius: var(--radius); border: 1px solid var(--mint-2); border-left: 4px solid var(--accent);
+  background: var(--mint); color: var(--ink); font-size: 14.5px;
+}
+.alert.error { background: var(--danger-tint); border-color: var(--danger-line); border-left-color: var(--danger); color: var(--danger); }
+.alert.warn { background: var(--warn-tint); border-color: rgba(196, 128, 32, 0.35); border-left-color: var(--warn); color: var(--warn); }
+.alert .close {
+  position: absolute; top: 6px; right: 10px; background: none; border: none; font-size: 20px;
+  line-height: 1; color: inherit; cursor: pointer; opacity: 0.7;
+}
+.alert .close:hover { opacity: 1; }
+
+.tag-pill {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700;
+  padding: 4px 12px; border-radius: 999px; background: var(--mint); color: var(--brand);
+  border: 1px solid var(--mint-2);
+}
+[data-theme="dark"] .tag-pill { color: var(--accent-ink); }
+
+.spinner {
+  display: inline-block; width: 26px; height: 26px; border-radius: 50%;
+  border: 3px solid var(--mint-2); border-top-color: var(--accent); animation: gira 0.8s linear infinite;
+}
+.spinner-sm { width: 13px; height: 13px; border-width: 2px; vertical-align: -2px; }
+@keyframes gira { to { transform: rotate(360deg); } }
+
+/* Nota (0 a 100) em pílula: cinco faixas, do ciano ao profundo. */
+.score-pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 800; font-variant-numeric: tabular-nums; border-radius: 999px; border: 1px solid transparent;
+}
+.score-pill.score-sm { font-size: 11.5px; padding: 2px 9px; min-width: 36px; }
+.score-pill.score-md { font-size: 13px; padding: 3px 11px; min-width: 42px; }
+.score-pill.score-lg { font-size: 15px; padding: 5px 15px; min-width: 56px; }
+.score-pill.score-xl { font-size: 26px; padding: 8px 22px; min-width: 84px; }
+.score-pill.score-f1 { background: var(--danger-tint); color: var(--danger); border-color: var(--danger-line); }
+.score-pill.score-f2 { background: var(--warn-tint); color: var(--warn); border-color: rgba(196, 128, 32, 0.35); }
+.score-pill.score-f3 { background: var(--mint); color: var(--ink-soft); border-color: var(--mint-2); }
+.score-pill.score-f4 { background: var(--accent-soft); color: var(--deep); border-color: var(--accent); }
+.score-pill.score-f5 { background: var(--brand); color: var(--on-brand); }
+[data-theme="dark"] .score-pill.score-f4 { background: rgba(51, 85, 255, 0.18); color: var(--accent-ink); }
+.post-stat-label { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-ink); }
+
+/* ── Tabelas ──────────────────────────────────────────── */
+.admin-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.admin-table th, .admin-table td { padding: 12px 16px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line); }
+.admin-table thead th {
+  font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent-ink); background: var(--surface-2); white-space: nowrap;
+}
+.admin-table tbody tr:last-child td { border-bottom: none; }
+.admin-table tbody tr:hover td { background: var(--surface-2); }
+.admin-table .actions { text-align: right; white-space: nowrap; }
+.admin-table .actions .btn + .btn { margin-left: 6px; }
+.admin-form {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; align-items: end;
+}
+.admin-form .form-group { margin: 0; }
+
+/* ── Janela modal ─────────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
+  padding: 20px; background: rgba(0, 3, 15, 0.62); backdrop-filter: blur(3px);
+  animation: aparece 0.15s ease-out;
+}
+.modal {
+  position: relative; width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto;
+  background: var(--surface); border-radius: var(--radius-lg); padding: 28px 28px 22px;
+  box-shadow: var(--shadow-lg); border-top: 4px solid var(--accent);
+}
+.modal h3 { font-size: 20px; font-weight: 800; margin: 0 0 8px; }
+.modal-sub { color: var(--ink-soft); font-size: 14.5px; margin: 0 0 18px; line-height: 1.55; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+@keyframes aparece { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── Transcrição antiga (conversas da versão anterior) ─── */
+.log-detail { display: grid; }
+.log-detail .msg { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.log-detail .msg:last-child { border-bottom: none; }
+.log-detail .msg strong {
+  display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 4px;
+}
+.log-detail .msg.user strong { color: var(--accent-ink); }
+.log-detail .msg.assistant strong { color: var(--ink-soft); }
+
+/* ── Cabeçalho das páginas ────────────────────────────── */
+.page-header { margin: 0 0 26px; max-width: 860px; }
+.page-header .eyebrow, .eyebrow {
+  font-size: 11.5px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--accent-ink); margin-bottom: 10px;
+}
+.page-header .eyebrow a { color: inherit; }
+.page-header h2 { font-size: 30px; font-weight: 800; margin: 0 0 8px; }
+.page-header h2 .accent, .accent { color: var(--brand); }
+[data-theme="dark"] .page-header h2 .accent, [data-theme="dark"] .accent { color: var(--accent-ink); }
+.page-header p { color: var(--ink-soft); font-size: 15.5px; line-height: 1.6; margin: 0; }
+/* Fio da apresentação: uma linha fina com um trecho em ciano. */
+.ornament {
+  height: 1px; margin-top: 20px; background: var(--line);
+  background-image: linear-gradient(90deg, var(--accent) 0 56px, transparent 56px);
+  background-repeat: no-repeat;
+}
+
+/* ── Esqueleto do app ─────────────────────────────────── */
+.app-layout { display: flex; min-height: 100vh; min-height: 100dvh; }
+
+.sidebar {
+  position: sticky; top: 0; height: 100vh; height: 100dvh; width: var(--sidebar-w); flex-shrink: 0;
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--chapter); color: var(--chapter-ink);
+}
+/* O símbolo da Optimize, grande e cortado, ao fundo da barra. */
+.sidebar::before {
+  content: ""; position: absolute; width: 300px; height: 300px; left: -170px; bottom: -140px; pointer-events: none;
+  background: url("/brand/optimize-simbolo.png") no-repeat center / contain; opacity: 0.07;
+}
+.sidebar-logo { position: relative; display: flex; align-items: center; gap: 12px; padding: 24px 22px 20px; }
+.sidebar-logo img { width: 44px; height: auto; display: block; }
+.sidebar-logo .marca-nome { display: flex; flex-direction: column; line-height: 1.15; }
+.sidebar-logo .marca-nome b { font-size: 19px; font-weight: 800; color: #fff; letter-spacing: -0.01em; }
+.sidebar-logo .marca-nome span {
+  font-size: 10.5px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-top: 3px;
+}
+
+.sidebar-nav { position: relative; flex: 1; overflow-y: auto; padding: 6px 14px 16px; display: flex; flex-direction: column; gap: 2px; }
+.sidebar-nav .nav-section {
+  font-size: 10.5px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--chapter-soft); opacity: 0.75; padding: 18px 10px 6px;
+}
+.sidebar-nav a {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px;
+  color: var(--chapter-ink); font-size: 14.5px; font-weight: 600; text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+.sidebar-nav a svg { flex-shrink: 0; opacity: 0.8; }
+.sidebar-nav a:hover { background: rgba(255, 255, 255, 0.06); text-decoration: none; }
+.sidebar-nav a.active { background: rgba(51, 85, 255, 0.16); color: #fff; box-shadow: inset 3px 0 0 var(--accent); }
+.sidebar-nav a.active svg { color: var(--accent); opacity: 1; }
+
+.sidebar-user {
+  position: relative; display: flex; align-items: center; gap: 8px; margin: 0 14px 14px; padding: 12px 12px 12px 14px;
+  border-radius: 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.profile-mini { flex: 1; min-width: 0; }
+.profile-mini-name { font-weight: 700; font-size: 14px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.profile-mini-role { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.sidebar-user .btn-ghost, .sidebar-user .theme-toggle-btn {
+  width: 36px; height: 36px; padding: 0; border-radius: 50%; color: var(--chapter-soft);
+  display: inline-flex; align-items: center; justify-content: center; background: transparent; border: none; cursor: pointer;
+}
+.sidebar-user .btn-ghost:hover, .sidebar-user .theme-toggle-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+.sidebar-rodape {
+  position: relative; padding: 0 24px 16px; font-size: 9.5px; font-weight: 800; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--chapter-soft); opacity: 1;
+}
+
+.main-content { flex: 1; min-width: 0; padding: 40px 48px 56px; }
+.main-content > * { max-width: 1240px; margin-left: auto; margin-right: auto; }
+
+/* Barra do celular (no computador não aparece). */
+.app-topbar { display: none; }
+.mobile-nav-backdrop { display: none; }
+.hamburger-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px;
+  background: none; border: none; color: #fff; cursor: pointer; border-radius: 10px;
+}
+.hamburger-btn:hover { background: rgba(255, 255, 255, 0.08); }
+.mobile-topbar-logo { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 800; font-size: 17px; }
+.mobile-topbar-logo img { width: 28px; height: auto; display: block; }
+.topbar-actions { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+
+/* ── Entrada ──────────────────────────────────────────── */
+.login-container { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-columns: 1.1fr 1fr; background: var(--bg); }
+.login-marca {
+  position: relative; overflow: hidden; background: var(--glow), var(--chapter); color: var(--chapter-ink);
+  display: flex; flex-direction: column; justify-content: space-between; padding: 48px 56px;
+}
+.login-marca::after {
+  content: ""; position: absolute; width: 560px; height: 560px; right: -230px; top: 50%; transform: translateY(-50%);
+  pointer-events: none; background: url("/brand/optimize-simbolo.png") no-repeat center / contain; opacity: 0.16;
+}
+.login-marca > img { width: 230px; height: auto; position: relative; }
+.login-marca-texto { position: relative; max-width: 440px; }
+.login-eyebrow { font-size: 11.5px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+.login-marca h1 { color: #fff; font-size: 46px; margin: 0 0 10px; letter-spacing: -0.02em; }
+.login-marca .login-slogan { font-size: 18px; color: var(--chapter-ink); margin: 0 0 18px; }
+.login-marca .login-desc { font-size: 14.5px; color: var(--chapter-soft); line-height: 1.6; margin: 0; }
+.login-rodape { position: relative; font-size: 10px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--chapter-soft); opacity: 0.7; }
+
+.login-form-lado { display: flex; align-items: center; justify-content: center; padding: 40px 24px; }
+.login-card { width: 100%; max-width: 380px; }
+.login-card h2 { font-size: 26px; margin: 0 0 6px; }
+.login-card .subtitle { color: var(--ink-soft); margin: 0 0 26px; }
+.login-card form { display: grid; gap: 16px; }
+.login-card .btn { width: 100%; padding: 13px 20px; font-size: 15.5px; margin-top: 4px; }
+.login-card .alert { margin: 0; }
+
+/* ── Botão de tema ────────────────────────────────────── */
+.theme-toggle-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px;
+  border-radius: 50%; border: none; background: transparent; color: #fff; cursor: pointer;
+}
+.theme-toggle-btn:hover { background: rgba(255, 255, 255, 0.08); }
+
+/* ── Telas estreitas ──────────────────────────────────── */
+@media (max-width: 1100px) {
+  .main-content { padding: 32px 28px 48px; }
+}
+@media (max-width: 860px) {
+  .login-container { grid-template-columns: 1fr; }
+  .login-marca { padding: 32px 24px 36px; gap: 28px; }
+  .login-marca::after { width: 380px; height: 380px; right: -250px; top: 90px; transform: none; }
+  .login-marca > img { width: 180px; }
+  .login-marca h1 { font-size: 34px; }
+  .login-rodape { display: none; }
+}
+@media (max-width: 768px) {
+  .app-layout { flex-direction: column; }
+  .app-topbar {
+    position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; padding-top: max(10px, env(safe-area-inset-top));
+    background: var(--chapter); color: #fff;
+  }
+  .mobile-nav-backdrop {
+    display: block; position: fixed; inset: 0; z-index: 49; background: rgba(0, 3, 15, 0.55);
+    opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  }
+  .mobile-nav-backdrop.open { opacity: 1; pointer-events: auto; }
+  .sidebar {
+    position: fixed; top: 0; left: 0; z-index: 50; width: min(300px, 86vw);
+    transform: translateX(-100%); transition: transform 0.22s ease; box-shadow: var(--shadow-lg);
+  }
+  .sidebar.open { transform: none; }
+  .main-content { padding: 22px 16px 40px; }
+  .page-header h2 { font-size: 25px; }
+  .card { padding: 18px 16px; }
+  .modal { padding: 22px 18px 18px; }
+  .admin-table th, .admin-table td { padding: 10px 12px; }
+}
+
+/* ── Assinatura Exyo ──────────────────────────────────── */
+/* Selo “Desenvolvido por exyo”: fio ciano com brilho, como os conectores do
+   site da Exyo, texto em Sora e o logo da Exyo. */
+.exyo-selo {
+  display: inline-flex; align-items: center; gap: 10px; text-decoration: none; position: relative;
+  font-family: var(--exyo-font); font-size: 9.5px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+  white-space: nowrap;
+}
+.sidebar-rodape .exyo-selo { letter-spacing: 0.14em; font-size: 9px; gap: 8px; }
+.sidebar-rodape .exyo-selo img { height: 16px; }
+.exyo-selo:hover { text-decoration: none; }
+.exyo-selo img { height: 19px; width: auto; display: block; transition: filter 0.2s; }
+.exyo-fio {
+  width: 22px; height: 1px; background: linear-gradient(90deg, transparent, var(--exyo-cyan));
+  position: relative; flex-shrink: 0;
+}
+.exyo-fio::after {
+  content: ""; position: absolute; right: -2px; top: -2px; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--exyo-cyan); box-shadow: 0 0 8px var(--exyo-cyan), 0 0 16px rgba(112, 206, 211, 0.4);
+}
+.exyo-selo-escuro { color: rgba(232, 235, 255, 0.62); }
+.exyo-selo-escuro:hover { color: var(--exyo-cyan); }
+.exyo-selo-escuro:hover img { filter: drop-shadow(0 0 6px rgba(112, 206, 211, 0.55)); }
+.exyo-selo-claro { color: var(--ink-faint); }
+.exyo-selo-claro:hover { color: #2a9aa0; }
+[data-theme="dark"] .exyo-selo-claro img { content: url("/brand/exyo-negativo.png"); }
+
+.rodape-exyo {
+  margin-top: 56px; padding: 26px 30px; border-radius: var(--radius-lg); position: relative; overflow: hidden;
+  background: var(--exyo-bg); color: #9a9aa0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: center;
+}
+.rodape-exyo::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--brand) 25%, var(--exyo-cyan) 75%, transparent);
+}
+.rodape-exyo-marcas { display: flex; align-items: center; gap: 16px; }
+.rodape-optimize { height: 30px; width: auto; }
+.rodape-exyo-logo { height: 26px; width: auto; filter: drop-shadow(0 0 6px rgba(112, 206, 211, 0.35)); }
+.rodape-x { font-family: var(--exyo-font); font-weight: 300; font-size: 20px; color: var(--exyo-cyan); }
+.rodape-exyo p { margin: 0; font-family: var(--exyo-font); font-size: 13px; line-height: 1.65; font-weight: 300; max-width: 640px; }
+.rodape-exyo a { color: #f5f5f7; font-weight: 500; }
+.rodape-exyo a:hover { color: var(--exyo-cyan); }
+@media (max-width: 768px) {
+  .rodape-exyo { grid-template-columns: 1fr; gap: 16px; padding: 22px 20px; }
+}
+
+/* Login: o selo da Exyo embaixo do formulário e a linha das duas marcas. */
+.login-assinatura { margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: center; }
+.login-rodape { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.login-marca .login-slogan b { color: #fff; font-weight: 700; }
+.sidebar-rodape { padding: 0 22px 18px; opacity: 1; }
